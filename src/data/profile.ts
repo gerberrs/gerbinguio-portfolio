@@ -20,7 +20,7 @@ export const profile = {
 export const currentWork = [
   { title: "GoHighLevel Specialist", detail: "Direct client" },
   { title: "GoHighLevel Builder", detail: "Agency level · Funnels, strategy & media buying" },
-  { title: "Zoho CRM & SEO Article Writing", detail: "CRM, content & AI skills" },
+  { title: "SEO Content & Claude Skills", detail: "AI advisory firm · Blog, newsletter & AI skills" },
 ];
 
 export type ProfileLink = { label: string; href: string };
