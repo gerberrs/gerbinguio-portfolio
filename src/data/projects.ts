@@ -49,11 +49,11 @@ export const projects: Project[] = [
   {
     slug: "neya-clinic",
     name: "The Neya Clinic",
-    title: "Full Business System — The Neya Clinic",
+    title: "Full Business System: The Neya Clinic",
     tier: "featured",
     role: "Freelance GoHighLevel specialist",
     context: "UK aesthetics clinic & its owner's coaching brand",
-    period: "Aug 2026 — ongoing",
+    period: "Aug 2026 to ongoing",
     gallery: [{ src: "/img/neya-innercircle.webp", alt: "The NEYA Inner Circle membership sales page" }],
     type: "Membership Program, Coaching Offer, Live Event, Online Course & Booking System",
     description:
@@ -229,7 +229,7 @@ export const projects: Project[] = [
   {
     slug: "lead-flow-ops",
     name: "Lead Flow Ops",
-    title: "Contract GHL Builder — Lead Flow Ops",
+    title: "Contract GHL Builder: Lead Flow Ops",
     tier: "selected",
     role: "Contract GoHighLevel builder",
     context: "GHL agency · 4 clients, 5 sub-accounts",
@@ -372,7 +372,7 @@ export const projects: Project[] = [
       "The ads side of the same agency group. Its clients run Meta ads to a VSL funnel that books sales calls. I build everything after the ad: the funnel, the tracking, the booking and every follow-up. Since December I also own the strategy side: picking the funnel type, shaping the offer, and reviewing landing pages, ad scripts and VSL scripts before anything goes live. I'm also training as a media buyer to run clients' Meta ad accounts. I've launched clients across agencies, consultants, coaches and online education.",
     gallery: [{ src: "/img/la-cover.webp", alt: "Legendary Acquisition demo landing page" }],
     image: "/img/la-cover.webp",
-    tech: ["GoHighLevel", "Snapshots", "Meta Pixel", "Conversion Tracking", "Calendly", "Wistia", "A2P 10DLC", "Workflows", "Inbound Webhooks", "HTML/CSS/JS", "Funnel Strategy", "Offer Building", "Ad & VSL Script Review", "Meta Ads", "Media Buying", "Quiz Funnels", "GHL Calendars"],
+    tech: ["GoHighLevel", "Snapshots", "Meta Pixel", "Conversion Tracking", "Calendly", "Wistia", "A2P 10DLC", "Workflows", "Inbound Webhooks", "HTML/CSS/JS", "Funnel Strategy", "Offer Building", "Ad & VSL Script Review", "Meta Ads", "Media Buying", "Quiz Funnels", "GHL Calendars", "Vercel", "Meta Marketing API", "Google sign-in"],
     caseStudy: [
       {
         title: "Funnel Strategy, Offers & Scripts",
@@ -494,10 +494,16 @@ export const projects: Project[] = [
       {
         title: "Ads Performance Dashboard",
         content:
-          "A live ads performance dashboard I built and coded for the agency, used to read each client's results before every client update.",
-        links: [
-          { label: "Ads dashboard", url: "https://legendary-ads.vercel.app" },
+          "A private ads dashboard I built and coded for the agency. It pulls every client's Meta ad account into one view and flags which accounts need attention, so the team can read results before every client update without opening Ads Manager account by account.",
+        highlights: [
+          "One overview for every client account: booked calls, spend and blended cost per call against the agency's target and limit",
+          "Automatic health flags per client (for example \"CPM low\", \"CTR soft\", \"landing page load low\", \"cost per call high\"), so problems surface on their own",
+          "Each client's full funnel in one row: CPM, link CTR, landing page load rate, cost per landing page view and cost per booked call, with the change against the previous period",
+          "3, 7, 14 and 30-day views, plus trend charts with a best-fit line going back as far as the data goes",
+          "Editable kill / watch thresholds, a target cost-per-call calculator, team logins, and a warning when an account stops syncing",
         ],
+        impact:
+          "The team sees which clients are off target in seconds and acts the same day, instead of digging through each ad account.",
       },
       {
         title: "Agency Operations Automation",
@@ -534,37 +540,37 @@ export const projects: Project[] = [
       {
         title: "Overview",
         content:
-          "A complete Zoho CRM and automation build covering the full lead lifecycle — architecting the CRM around a Lead Status flow, connecting Zoho Bookings for call scheduling, building branded email campaigns, automating follow-ups and internal processes, and connecting website forms directly into the CRM so new inquiries become leads automatically.",
+          "A complete Zoho CRM and automation build covering the full lead lifecycle: architecting the CRM around a Lead Status flow, connecting Zoho Bookings for call scheduling, building branded email campaigns, automating follow-ups and internal processes, and connecting website forms directly into the CRM so new inquiries become leads automatically.",
         images: ["/img/1stZoho.webp"],
       },
       {
-        title: "CRM Architecture — Lead Status Flow",
+        title: "CRM Architecture: Lead Status Flow",
         content:
           "Designed the CRM around a Lead Status field rather than a Deals pipeline (New Lead → Booked Call → Call Completed → Won/Lost), since records stay as Leads throughout the sales process and only convert to Contacts/Accounts on a won deal. Built the workflow logic behind each stage transition, including automatic conversion on Won and a scheduled win-back sequence on Lost.",
         images: ["/img/2ndZoho.webp"],
       },
       {
-        title: "Call Scheduling — Zoho Bookings",
+        title: "Call Scheduling: Zoho Bookings",
         content:
-          "Connected Zoho Bookings to the CRM's Meetings module, then built a workflow rule so every booked call automatically updates the Lead's status, notifies the team, and creates a pre-call task — removing manual follow-up from the scheduling process.",
+          "Connected Zoho Bookings to the CRM's Meetings module, then built a workflow rule so every booked call automatically updates the Lead's status, notifies the team, and creates a pre-call task, removing manual follow-up from the scheduling process.",
         images: ["/img/3rdZoho.webp"],
       },
       {
-        title: "Email Design — Zoho Campaigns",
+        title: "Email Design: Zoho Campaigns",
         content:
           "Designed a full branded email system in Zoho Campaigns, including a weekly executive newsletter with custom HTML layout, refined through multiple rounds of client feedback. Also built a segment-and-workflow structure to keep the real subscriber list clean, since Zoho's native CRM sync can't be filtered at the source.",
         images: ["/img/4thZoho.webp"],
       },
       {
-        title: "Automation — Zoho Flow & Workflow Rules",
+        title: "Automation: Zoho Flow & Workflow Rules",
         content:
           "Built workflow rules for stage-based task creation, internal notifications, and welcome and win-back emails, plus a lead magnet flow that syncs a Google Form-based assessment tool into the CRM as a qualified lead, with automated result delivery once the report is ready.",
         images: ["/img/5thZoho.webp"],
       },
       {
-        title: "Website Integration — WordPress & Webhooks",
+        title: "Website Integration: WordPress & Webhooks",
         content:
-          "Connected multiple WordPress forms to the CRM so submissions create leads automatically with proper source attribution. Debugged real integration issues along the way — mismatched webhook URLs, malformed field mappings, and spam submissions — to get each form reliably feeding clean data into the CRM.",
+          "Connected multiple WordPress forms to the CRM so submissions create leads automatically with proper source attribution. Debugged real integration issues along the way: mismatched webhook URLs, malformed field mappings, and spam submissions, to get each form reliably feeding clean data into the CRM.",
         images: ["/img/6thZoho.webp"],
       },
       {
@@ -649,7 +655,7 @@ export const projects: Project[] = [
           "Leadership sees email results every two weeks in the same deck as the rest of marketing, without pulling numbers themselves.",
       },
       {
-        title: "Featured Images — Branded AI Image Templates",
+        title: "Featured Images: Branded AI Image Templates",
         content:
           "Designed a reusable branded template system for AI-generated article header images, with a consistent layout, brand colors that alternate issue to issue, and logo placement rules. Wrote a structured image-generation prompt for each article, matched to its core idea or claim, plus a process for catching and fixing mismatches between image copy and article content after revisions.",
         images: ["/img/ainc-ikea-workforce.webp", "/img/ainc-ai-bets.webp"],
@@ -659,7 +665,7 @@ export const projects: Project[] = [
   {
     slug: "brew-ghl-sub-accounts",
     name: "Brew Mania, Brewtomation & Brewsmarinas",
-    title: "GHL Sub-Accounts — Brew Mania, Brewtomation & Brewsmarinas",
+    title: "GHL Sub-Accounts: Brew Mania, Brewtomation & Brewsmarinas",
     tier: "selected",
     context: "Three mock coffee businesses",
     gallery: [
@@ -674,43 +680,43 @@ export const projects: Project[] = [
     tech: ["GoHighLevel", "Zapier", "Jotform", "Gemini AI", "HTML Email Templates", "JavaScript", "Service Calendar", "Google Sheets", "Google Docs"],
     caseStudy: [
       {
-        title: "Brew Mania — Event Booking CRM",
+        title: "Brew Mania: Event Booking CRM",
         content:
           "A complete CRM and booking system for a mock pop-up coffee bar. The website and funnel route visitors into a booking inquiry form, and a 6-stage Event Booking Pipeline (New Inquiry, Contacted, Pending, Booked, Event Done, Cancelled) shows where every lead stands.",
         images: ["/img/bm-website.webp", "/img/bm-pipeline.webp"],
       },
       {
-        title: "Brew Mania — Booking Workflows",
+        title: "Brew Mania: Booking Workflows",
         content:
           "Each booking form submission creates the contact, adds it to the pipeline, and sends a confirmation email, then sends up to 3 reminders to book a meeting before marking the lead as declined. Once the admin approves a booking, the system sends a day-before reminder and a thank-you email on event day. Separate workflows handle cancellations and a 31-day re-engagement sequence for past clients.",
         images: ["/img/bm-workflow1.webp", "/img/bm-workflow3.webp"],
       },
       {
-        title: "Brew Mania — Feedback & AI Monthly Report",
+        title: "Brew Mania: Feedback & AI Monthly Report",
         content:
           "Two Zapier workflows connected to the GHL automation. The first logs every Jotform feedback and rating submission into Google Sheets. The second runs on the 1st of every month: it pulls the latest feedback, sends it to Gemini AI for summarization, and creates a formatted monthly report in Google Docs.",
         images: ["/img/bm-zapier.webp", "/img/bm-wait-zapier.webp"],
       },
       {
-        title: "Brewtomation — Barista Coaching Program",
+        title: "Brewtomation: Barista Coaching Program",
         content:
           "A batch-based online barista coaching system. Students enroll through a custom funnel, go through 3 coaching sessions, and graduate with a certificate, all tracked per batch. The pipeline follows each student from New Lead through Enrolled, each session, Graduate, and Alumni, with separate stages for lost leads, dropouts, and no-shows.",
         images: ["/img/brewacademy.webp", "/img/brewto-pipeline.webp"],
       },
       {
-        title: "Brewtomation — Enrollment, Sessions & Custom Emails",
+        title: "Brewtomation: Enrollment, Sessions & Custom Emails",
         content:
           "Enrollment waits for payment confirmation and sends reminders before closing unpaid leads. Once a student is enrolled, tag-driven workflows track each session, send progress emails, and handle graduation, feedback, and alumni tagging. The hand-coded HTML emails include a welcome email with enrollment details and a completion email that works as an in-email certificate.",
         images: ["/img/brewto-welcome.webp", "/img/brewto-completion.webp"],
       },
       {
-        title: "Brewsmarinas — Equipment Rental CRM",
+        title: "Brewsmarinas: Equipment Rental CRM",
         content:
           "A coffee equipment rental CRM across three equipment tiers: Starter, Barista, and Full Café. An 11-stage pipeline covers the full rental lifecycle, from New Rental Request through Confirmed, Equipment Out, Returned, and Completed, with separate stages for cancellations, damage, and lost leads.",
         images: ["/img/brewsmarinas.webp", "/img/brewsma-pipeline.webp"],
       },
       {
-        title: "Brewsmarinas — Rental Lifecycle Workflows",
+        title: "Brewsmarinas: Rental Lifecycle Workflows",
         content:
           "When the admin approves a rental, the system detects the equipment set and books the matching service calendar, then sends reminders to both the customer and the team. The workflows then cover delivery, return timing, and completion, plus a damage-inspection path that alerts the team. Completed rentals get a ratings request and two re-booking emails 31 days apart. Staff are notified at every step.",
         images: ["/img/brewsmarinas1.webp", "/img/brewsmarinas3.webp"],
@@ -720,7 +726,7 @@ export const projects: Project[] = [
   {
     slug: "zapier-enrollment",
     name: "Enrollment Automation",
-    title: "Enrollment Automation — Zapier",
+    title: "Enrollment Automation: Zapier",
     tier: "compact",
     flow: { label: "Zap chain", steps: ["Jotform", "ClickFunnels", "ActiveCampaign", "Gmail"] },
     type: "Zapier Automation",
@@ -749,7 +755,7 @@ export const projects: Project[] = [
     role: "Capstone project",
     type: "Full-Stack Web Application",
     description:
-      "My capstone project — a full booking system with a dynamic calendar. Users check availability, pick a time slot, and manage their bookings, all running on PHP and SQL with a Bootstrap frontend.",
+      "My capstone project: a full booking system with a dynamic calendar. Users check availability, pick a time slot, and manage their bookings, all running on PHP and SQL with a Bootstrap frontend.",
     image: "/img/snvhoa.webp",
     tech: ["HTML", "CSS", "JavaScript", "PHP", "SQL", "Bootstrap"],
   },
@@ -760,7 +766,7 @@ export const projects: Project[] = [
     tier: "compact",
     type: "AI-Assisted Web Application",
     description:
-      "An SKU request system I built with AI-assisted development. React, ShadCN, and Tailwind on the front, Node.js and SQL behind it. This one's live — go click around.",
+      "An SKU request system I built with AI-assisted development. React, ShadCN, and Tailwind on the front, Node.js and SQL behind it. This one's live. Go click around.",
     image: "/img/skuRequestSystem.webp",
     tech: ["HTML", "CSS", "React", "Tailwind", "ShadCN", "Node.js"],
     link: "https://skusystem-wj8c.vercel.app/",

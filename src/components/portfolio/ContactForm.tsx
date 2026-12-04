@@ -62,7 +62,7 @@ const ContactForm = () => {
         <CheckCircle2 aria-hidden className="size-6 text-brand" />
         <h3 className="mt-4 text-xl font-semibold tracking-tight">Message sent</h3>
         <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
-          Thanks for reaching out — I'll get back to you soon, usually within the day.
+          Thanks for reaching out. I'll get back to you soon, usually within the day.
         </p>
         <Button variant="link" onClick={() => setStatus("idle")} className="mt-5">
           Send another message
