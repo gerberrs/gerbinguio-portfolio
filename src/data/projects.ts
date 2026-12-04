@@ -68,7 +68,7 @@ export const projects: Project[] = [
     tech: ["GoHighLevel", "Stripe API", "Cloudflare Workers", "JavaScript", "HTML Email", "Services v2", "Workflows", "NFC", "Claude API", "WhatsApp Business", "Google Apps Script", "Schema / SEO", "GEO", "Vite", "Tailwind", "GSAP", "JSON-LD", "Google Business Profile", "Search Console", "Local SEO"],
     link: "https://theneyaclinic.co.uk",
     outcome:
-      "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying. Since the new site and review automations went live, Google reviews went from 15 to 22. In Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,250.",
+      "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying. Since the new site and review automations went live, Google reviews went from 15 to 22. In Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,500+.",
     caseStudy: [
       {
         title: "The NEYA Inner Circle",
@@ -211,7 +211,7 @@ export const projects: Project[] = [
           "Copy written to UK advertising rules for aesthetics: no toxin names anywhere public, no promised results",
         ],
         impact:
-          "The clinic went from a single holding page to a full website with a page for every main treatment, and in Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,250.",
+          "The clinic went from a single holding page to a full website with a page for every main treatment, and in Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,500+.",
         links: [
           { label: "theneyaclinic.co.uk", url: "https://theneyaclinic.co.uk" },
         ],
