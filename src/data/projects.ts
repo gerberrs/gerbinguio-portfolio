@@ -62,7 +62,7 @@ export const projects: Project[] = [
     tech: ["GoHighLevel", "Stripe API", "Cloudflare Workers", "JavaScript", "HTML Email", "Services v2", "Workflows", "NFC", "Claude API", "WhatsApp Business", "Google Apps Script", "Schema / SEO", "GEO", "Vite", "Tailwind", "GSAP", "JSON-LD", "Google Business Profile", "Search Console", "Local SEO"],
     link: "https://theneyaclinic.co.uk",
     outcome:
-      "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying. Since the new site and review automations went live, Google reviews went from 15 to 22 and search clicks went from 9 to 22 in 28 days.",
+      "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying. Since the new site and review automations went live, Google reviews went from 15 to 22. In Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,250.",
     caseStudy: [
       {
         title: "The NEYA Inner Circle",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
           "A multi-page clinic website on theneyaclinic.co.uk, built inside GHL and designed to look premium, not templated: a homepage, nine treatment pages (non-surgical facelift, Radiesse, laser hair removal, lines and wrinkles, microneedling, dermal fillers, skin boosters, laser facials, laser tattoo removal), a reviews page and a Christmas packages page. I built the pages with my own Vite, Tailwind and GSAP starter, compiled into one code block per page so they run inside GHL's page builder.",
         // TODO(screenshot): new clinic homepage → images: ["/img/neya-website.webp"]
         highlights: [
-          "Search impressions up 2.3x and clicks up 2.4x in 28 days, with the clinic now appearing for non-brand searches like \"lip fillers near me\"",
+          "Search impressions up 2.3x (536 to 1,250) and clicks up 2.4x (9 to 22) in 28 days, with the clinic now appearing for non-brand searches like \"lip fillers near me\"",
           "Business schema (JSON-LD) with services, opening hours, address, booking link and areas served",
           "XML sitemap and llms.txt (a summary of the clinic for AI search tools), verified live",
           "Every treatment page has its own FAQ section with FAQPage schema",
@@ -205,7 +205,7 @@ export const projects: Project[] = [
           "Copy written to UK advertising rules for aesthetics: no toxin names anywhere public, no promised results",
         ],
         impact:
-          "The clinic went from a single holding page to a full website with a page for every main treatment, and search clicks went from 9 to 22 within a month.",
+          "The clinic went from a single holding page to a full website with a page for every main treatment, and in Search Console, last 28 days vs the 28 days before, clicks went from 9 to 22 and impressions from 536 to 1,250.",
         links: [
           { label: "theneyaclinic.co.uk", url: "https://theneyaclinic.co.uk" },
         ],
