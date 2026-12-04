@@ -814,6 +814,48 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "wedding-invite",
+    name: "Wedding E-Invite Template",
+    title: "Wedding E-Invite Template",
+    tier: "compact",
+    role: "Design and front-end development",
+    type: "Single-Page Web Invitation",
+    description:
+      "A reusable wedding invitation site I built as my own template: an intro screen, a scroll-driven photo collage, a love story, a live countdown, the venue, and an RSVP form that saves every reply to a Google Sheet. Every detail lives in one config file, so each new couple is quick to set up.",
+    image: "/img/wedding-intro.webp",
+    tech: ["React", "TypeScript", "Vite", "Tailwind", "GSAP", "Lenis", "Google Apps Script"],
+    link: "https://wedding-invite-draft-drew.vercel.app/",
+    linkLabel: "View sample invite",
+    labels: { highlights: "What I built", impact: "Why it matters" },
+    caseStudy: [
+      {
+        title: "Overview",
+        content:
+          "A single-page wedding invitation I built as a template I can reuse for every couple. The live link is a sample with placeholder names and photos, made ahead of a real wedding invite I'm setting up with it.",
+        images: [
+          "/img/wedding-intro.webp",
+          "/img/wedding-collage.webp",
+          "/img/wedding-countdown.webp",
+          "/img/wedding-rsvp.webp",
+        ],
+        highlights: [
+          "Every detail (names, date, venue, photos, RSVP deadline) lives in one config file, so a new couple doesn't mean touching the code",
+          "RSVPs go straight into a Google Sheet through a free Google Apps Script web app, with no server",
+          "Until the sheet is connected, the form shows an error instead of pretending to send, so no replies get lost",
+          "A live countdown to the ceremony, set in the venue's time zone",
+          "Mobile-first, with photos below the first screen loading as guests scroll, and it respects \"reduce motion\" settings",
+          "Optional background music and a link-preview image for sharing in chats",
+        ],
+        impact:
+          "One build I can reuse for every wedding: change the details in one file and the invite is ready to send.",
+        links: [
+          { label: "Sample invite", url: "https://wedding-invite-draft-drew.vercel.app/" },
+          { label: "GitHub repo", url: "https://github.com/gerberrs/wedding-invite" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "zapier-enrollment",
     name: "Enrollment Automation",
     title: "Enrollment Automation: Zapier",
