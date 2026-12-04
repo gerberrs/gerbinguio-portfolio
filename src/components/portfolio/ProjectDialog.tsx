@@ -44,11 +44,13 @@ function Shot({
 
 function Slide({
   slide,
+  labels,
   index,
   total,
   onZoom,
 }: {
   slide: CaseStudySlide;
+  labels?: Project["labels"];
   index: number;
   total: number;
   onZoom: (src: string, alt: string) => void;
@@ -90,7 +92,9 @@ function Slide({
 
       {highlights.length > 0 && (
         <div className="mt-7">
-          <p className="font-mono text-xs text-muted-foreground">What I automated</p>
+          <p className="font-mono text-xs text-muted-foreground">
+            {labels?.highlights ?? "What I automated"}
+          </p>
           <ul id={`case-${index}-details`} className="mt-3 space-y-2.5">
             {(expanded ? highlights : highlights.slice(0, PREVIEW)).map((h) => (
               <li key={h} className="flex gap-2.5 text-[15px] leading-relaxed text-foreground/85">
@@ -119,7 +123,7 @@ function Slide({
 
       {slide.impact && (
         <div className="mt-7 rounded-lg border border-brand/15 bg-brand-soft/60 px-5 py-4">
-          <p className="font-mono text-xs text-brand">Business impact</p>
+          <p className="font-mono text-xs text-brand">{labels?.impact ?? "Business impact"}</p>
           <p className="mt-1.5 text-[15px] leading-relaxed text-foreground">{slide.impact}</p>
         </div>
       )}
@@ -223,12 +227,14 @@ export function ProjectDialog({
                 >
                   <div className="space-y-6 pb-10">
                     <p className="max-w-prose text-[17px] leading-relaxed text-foreground/85">
-                      {project.description}
+                      {project.intro ?? project.description}
                     </p>
                     <MetaList project={project} />
                     <TechList tech={project.tech} />
                     {project.link && (
-                      <ExternalLink href={project.link}>Visit live site</ExternalLink>
+                      <ExternalLink href={project.link}>
+                        {project.linkLabel ?? "Visit live site"}
+                      </ExternalLink>
                     )}
                   </div>
 
@@ -237,6 +243,7 @@ export function ProjectDialog({
                       <Slide
                         key={slide.title}
                         slide={slide}
+                        labels={project.labels}
                         index={i}
                         total={slides.length}
                         onZoom={(src, alt) => setZoom({ src, alt })}
