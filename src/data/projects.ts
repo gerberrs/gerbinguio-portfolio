@@ -40,6 +40,12 @@ export type Project = {
   flow?: { label: string; steps: string[] };
   tech: string[];
   link?: string;
+  /** Label for `link` in the case study. Defaults to "Visit live site". */
+  linkLabel?: string;
+  /** Case-study intro, when it should differ from the home-card `description`. */
+  intro?: string;
+  /** Overrides for the case-study section labels ("What I automated", "Business impact"). */
+  labels?: { highlights?: string; impact?: string };
   /** Home-card "Outcome" line. Falls back to the first slide's impact. */
   outcome?: string;
   caseStudy?: CaseStudySlide[];
@@ -659,6 +665,90 @@ export const projects: Project[] = [
         content:
           "Designed a reusable branded template system for AI-generated article header images, with a consistent layout, brand colors that alternate issue to issue, and logo placement rules. Wrote a structured image-generation prompt for each article, matched to its core idea or claim, plus a process for catching and fixing mismatches between image copy and article content after revisions.",
         images: ["/img/ainc-ikea-workforce.webp", "/img/ainc-ai-bets.webp"],
+      },
+    ],
+  },
+  {
+    slug: "plano",
+    name: "Plano",
+    title: "Plano",
+    tier: "selected",
+    role: "Product, design and full-stack development",
+    context: "Personal product",
+    period: "2026, ongoing",
+    gallery: [
+      { src: "/img/plano-plan.webp", alt: "Plano's Plan view: a timed lineup beside a map with a numbered route" },
+      { src: "/img/plano-ask.webp", alt: "The Ask Plano panel open beside the map and lineup" },
+    ],
+    type: "AI Planning Agent, Live Maps, Shareable Invites & RSVPs",
+    description:
+      "A date and barkada hangout planner for Metro Manila that I designed and built end to end. Search real spots on a map, build a timed lineup, share one link, and see who's going, with no accounts needed. Its AI agent, Ask Plano, plans with you: it searches real places and edits the plan itself through tools, and the map and lineup update as it works.",
+    intro:
+      "Plano is my own product: a planner for dates and barkada hangouts in Metro Manila. I wanted something that feels like a real local app, not a generic AI demo, so it speaks Taglish, has a Date mode and a Barkada mode with their own palettes, and only ever suggests real places from the map.",
+    outcome:
+      "A full product built and shipped solo, with an AI agent that acts on the app instead of only chatting, kept safe and cheap with hard spending caps.",
+    image: "/img/plano-plan.webp",
+    tech: ["Claude API", "AI Agents", "Tool Use", "React", "TypeScript", "Supabase", "Web Search", "Prompt Caching", "Vite", "MapLibre", "OpenStreetMap", "Postgres", "Row-Level Security", "Vercel Functions", "Resend"],
+    link: "https://plano-ph.vercel.app",
+    linkLabel: "Open live app",
+    labels: { highlights: "What I built", impact: "Why it matters" },
+    caseStudy: [
+      {
+        title: "Ask Plano: the AI planning agent",
+        content:
+          "A chat agent that plans the date or hangout with you. It isn't a chatbot bolted on the side: it searches real places and changes the plan through tools, so stops appear on the map one by one while it works, with receipts in the chat.",
+        images: ["/img/plano-ask.webp"],
+        highlights: [
+          "Tool use: the agent's actions go through the same plan actions the app itself uses (add, update, remove and reorder stops, set details, switch mode), so everything it does can be edited or undone like a normal change",
+          "It only suggests real places, found through map search, and uses web search to find menus, never inventing items, prices or links",
+          "Handles requests like \"plan a chill first date near BGC under 2k\", \"cheaper option for stop 2\", \"what should she wear?\" (fills the dress code) and \"make it a barkada hangout for 5\" (switches mode and palette)",
+          "\"Plan it for me\" on an empty plan opens the agent with a starter prompt",
+          "The API key never reaches the browser: the agent runs in a server function",
+        ],
+        impact:
+          "The AI does the work inside the product, not just in a text box, and the user stays in control of every change.",
+      },
+      {
+        title: "Cost & Safety Controls for the AI",
+        content:
+          "I built Plano to stay free to run, so the agent has hard limits enforced in the database, not just in the UI.",
+        highlights: [
+          "Per-chat, per-device and whole-app daily message caps, plus a daily spending cap in dollars that stops the agent for the day once it's reached",
+          "Every message's token use and cost is recorded and logged",
+          "Prompt caching to cut the cost of repeat calls",
+          "A kill switch that hides the agent everywhere with one setting while the rest of the app keeps working",
+        ],
+        impact:
+          "An AI feature that can't run up a surprise bill, which is what makes it safe to put in front of real users.",
+      },
+      {
+        title: "Map, Search & Lineup",
+        content:
+          "A live map of Metro Manila with place search, and a lineup you can time, annotate and reorder.",
+        images: ["/img/plano-plan.webp"],
+        highlights: [
+          "Map search that looks in the visible area first and widens to the whole Philippines when there are too few results, with requests debounced, throttled and cached, and a shared 24-hour search cache",
+          "A timed itinerary with notes and drag to reorder, drawn on the map as a numbered route",
+          "Food and drink stops can carry a menu link and up to 3 \"try this\" picks with approximate prices",
+          "Date and Barkada modes with four contrast-checked palettes",
+        ],
+        impact:
+          "Planning, places and the route live in one screen instead of across a maps app, a notes app and a group chat.",
+      },
+      {
+        title: "Sharing, RSVPs & Accounts",
+        content:
+          "One link to invite people, and answers come back to the planner without anyone signing up.",
+        images: ["/img/plano-rsvp.webp"],
+        highlights: [
+          "Share sheet with Messenger, Viber, WhatsApp and copy link; only the guest link is ever sent, the edit link stays private",
+          "A date invitation page and a barkada RSVP page; the planner sees answers come in on their own",
+          "\"My plans\" list on the device with each plan's status (who said yes, how many answered), no login needed",
+          "Optional sign-in with an email magic link (no password) to see plans on any device, plus an opt-in email when someone answers, capped so nobody gets spammed",
+          "Database locked down with row-level security: the browser can only read through safe views and write through checked functions, and edit and guest tokens are stored hashed",
+        ],
+        impact:
+          "Guests answer in one tap with no account, while the planner's edit access and everyone's data stay protected.",
       },
     ],
   },
