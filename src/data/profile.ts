@@ -19,8 +19,8 @@ export const profile = {
 /** What I'm working on right now — shown in the hero. No client names. */
 export const currentWork = [
   { title: "GoHighLevel Specialist", detail: "Direct client" },
-  { title: "GoHighLevel Builder", detail: "Agency level" },
-  { title: "Zoho CRM & SEO Article Writing", detail: "CRM, automation & content" },
+  { title: "GoHighLevel Builder", detail: "Agency level · Funnels, strategy & media buying" },
+  { title: "Zoho CRM & SEO Article Writing", detail: "CRM, content & AI skills" },
 ];
 
 export type ProfileLink = { label: string; href: string };
@@ -54,17 +54,29 @@ export const capabilities: CapabilityGroup[] = [
       "Website Building",
       "Calendly",
       "WhatsApp Business",
+      "Mailchimp",
     ],
   },
   {
     title: "Development",
     primary: ["React.js", "TypeScript"],
-    items: ["HTML", "CSS", "JavaScript", "Tailwind", "WordPress", "APIs & Webhooks", "Cloudflare Workers", "Stripe API", "Google Apps Script"],
+    items: ["HTML", "CSS", "JavaScript", "Tailwind", "WordPress", "APIs & Webhooks", "Cloudflare Workers", "Stripe API", "Google Apps Script", "Vite", "GSAP"],
+  },
+  {
+    title: "AI Development",
+    primary: ["Claude Skills"],
+    items: [
+      "Claude API",
+      "AI Workflow Design",
+      "Prompt Engineering",
+      "AI Chatbots (Cloudflare Workers)",
+      "AI Voice & Text Agents (GHL)",
+    ],
   },
   {
     title: "AI Tools",
     primary: ["Claude AI"],
-    items: ["ChatGPT", "Gemini AI", "Claude Code", "Lovable", "Claude API", "HeyGen", "Sendspark", "BabyLoveGrowth"],
+    items: ["ChatGPT", "Gemini AI", "Claude Code", "Lovable", "HeyGen", "Sendspark", "BabyLoveGrowth"],
   },
   {
     title: "Ads & Tracking",
@@ -78,7 +90,16 @@ export const capabilities: CapabilityGroup[] = [
       "GHL Social Planner",
       "A2P 10DLC",
       "Meta Conversions API",
+      "Meta Ads (media buying)",
+      "Funnel Strategy",
+      "Offer Building",
+      "Ad & VSL Script Review",
     ],
+  },
+  {
+    title: "Local SEO",
+    primary: [],
+    items: ["Google Business Profile", "Bing Places", "Local SEO", "Schema / JSON-LD"],
   },
   {
     title: "Forms & Data",
@@ -106,7 +127,7 @@ export const capabilities: CapabilityGroup[] = [
 ];
 
 export const about = [
-  "I'm a CRM and Automation Specialist. Most of my day happens inside GoHighLevel, Zoho, and Zapier — building systems that handle the repetitive work so people don't have to. AI tools like Claude, ChatGPT, and Gemini are part of my daily workflow too. Not just for asking questions — they're baked into how I design and build.",
+  "I'm a CRM and Automation Specialist. Most of my day happens inside GoHighLevel, Zoho, and Zapier, building systems that handle the repetitive work so people don't have to. AI tools like Claude, ChatGPT, and Gemini are part of my daily workflow too. Not just for asking questions: they're baked into how I design and build.",
   "I graduated in 2025 with a BS in Information Technology. Before tech, I spent almost three years on the service crew at McDonald's while studying full-time. That job taught me more about discipline and staying calm under pressure than any classroom ever did.",
-  "I started out as a front-end developer intern, then worked as a junior software engineer — and somewhere along the way I realized automation was the part I actually loved.",
+  "I started out as a front-end developer intern, then worked as a junior software engineer, and somewhere along the way I realized automation was the part I actually loved.",
 ];
