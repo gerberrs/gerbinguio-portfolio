@@ -84,8 +84,8 @@ export function Hero() {
             data-hero-item
             className="mt-6 max-w-[20ch] text-[clamp(2.25rem,5.2vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance"
           >
-            I build systems in GoHighLevel and Zoho,{" "}
-            <span className="text-muted-foreground">with Zapier tying everything together.</span>
+            I build GoHighLevel systems and ad funnels,{" "}
+            <span className="text-muted-foreground">plus the AI agents that do the work.</span>
           </h1>
 
           <p

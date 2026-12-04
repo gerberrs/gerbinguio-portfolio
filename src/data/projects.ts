@@ -201,7 +201,7 @@ export const projects: Project[] = [
           "A multi-page clinic website on theneyaclinic.co.uk, built inside GHL and designed to look premium, not templated: a homepage, nine treatment pages (non-surgical facelift, Radiesse, laser hair removal, lines and wrinkles, microneedling, dermal fillers, skin boosters, laser facials, laser tattoo removal), a reviews page and a Christmas packages page. I built the pages with my own Vite, Tailwind and GSAP starter, compiled into one code block per page so they run inside GHL's page builder.",
         // TODO(screenshot): new clinic homepage → images: ["/img/neya-website.webp"]
         highlights: [
-          "Search impressions up 2.3x (536 to 1,250) and clicks up 2.4x (9 to 22) in 28 days, with the clinic now appearing for non-brand searches like \"lip fillers near me\"",
+          "Search impressions up 2.8x (536 to 1,500+) and clicks up 2.4x (9 to 22) in 28 days, with the clinic now appearing for non-brand searches like \"lip fillers near me\"",
           "Business schema (JSON-LD) with services, opening hours, address, booking link and areas served",
           "XML sitemap and llms.txt (a summary of the clinic for AI search tools), verified live",
           "Every treatment page has its own FAQ section with FAQPage schema",
