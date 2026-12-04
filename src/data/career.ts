@@ -22,12 +22,12 @@ export const careerRoles: CareerRole[] = [
   },
   {
     slug: "zoho-specialist",
-    title: "Zoho CRM & Automation Specialist + SEO Article Writer",
+    title: "SEO Content Writer & Claude Skills Builder",
     kind: "Freelance",
     period: "Apr 2026 to Present",
     description:
-      "For an AI advisory firm, I architected a Zoho CRM for 600+ leads around a Lead Status flow, connected Zoho Bookings so every booked call updates the lead and notifies the team, and connected WordPress forms to the CRM through webhooks so every inquiry becomes a tracked lead. Beyond the CRM, I write and edit SEO articles through a 4-pass editing pipeline that checks every statistic against primary sources, optimize each piece for Google and AI answer engines, and design the branded newsletter it ships in. I also build custom Claude skills for the firm's team (articles, newsletters, LinkedIn graphics and video editing), moved its newsletter from Zoho Campaigns to Mailchimp, ran its member survey sends, and report on email results every two weeks.",
-    tags: ["Zoho CRM", "Zoho Flow", "Zoho Bookings", "Zoho Campaigns", "API & Webhooks", "WordPress", "SEO", "AEO / GEO", "Claude Skills", "AI Workflow Design", "Mailchimp", "Canva"],
+      "For an AI advisory firm, I write and edit SEO articles through a 4-pass editing pipeline that checks every statistic against primary sources, optimize each piece for Google and AI answer engines, and design the branded newsletter it ships in. I also build custom Claude skills for the firm's team (articles, newsletters, LinkedIn graphics and video editing), moved its newsletter from Zoho Campaigns to Mailchimp, ran its member survey sends, and report on email results every two weeks. I started by architecting its Zoho CRM for 600+ leads around a Lead Status flow, connecting Zoho Bookings so every booked call updates the lead and notifies the team, and connecting WordPress forms to the CRM through webhooks so every inquiry becomes a tracked lead.",
+    tags: ["SEO", "AEO / GEO", "Claude Skills", "AI Workflow Design", "Mailchimp", "Canva", "Zoho CRM", "Zoho Flow", "Zoho Bookings", "Zoho Campaigns", "API & Webhooks", "WordPress"],
   },
   {
     slug: "ghl-specialist",

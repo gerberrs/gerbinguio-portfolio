@@ -525,73 +525,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "zoho-crm-setup",
-    name: "Zoho CRM & Automation Setup",
-    title: "Zoho CRM & Automation Setup",
-    tier: "selected",
-    role: "Freelance Zoho CRM & automation specialist",
-    context: "WordPress-based AI advisory firm",
-    period: "Apr 2026 to ongoing",
-    gallery: [
-      { src: "/img/1stZoho.webp", alt: "Zoho CRM analytics dashboard" },
-      { src: "/img/2ndZoho.webp", alt: "Zoho CRM lead pipeline by Lead Status" },
-    ],
-    flow: { label: "Lead Status flow", steps: ["New Lead", "Booked Call", "Call Completed", "Won / Lost"] },
-    type: "CRM Setup, Booking System, Email Campaigns, Automation & Integration",
-    description:
-      "A full Zoho CRM and automation build for a WordPress-based AI advisory firm. Architected the CRM around a Lead Status flow, connected Zoho Bookings for call scheduling, and built branded email campaigns and workflow automations across the lead lifecycle. Also connected website forms to the CRM, debugging webhook integrations and field mappings so new leads flow in automatically.",
-    image: "/img/1stZoho.webp",
-    tech: ["Zoho CRM", "Zoho Bookings", "Zoho Campaigns", "Zoho Flow", "WordPress"],
-    caseStudy: [
-      {
-        title: "Overview",
-        content:
-          "A complete Zoho CRM and automation build covering the full lead lifecycle: architecting the CRM around a Lead Status flow, connecting Zoho Bookings for call scheduling, building branded email campaigns, automating follow-ups and internal processes, and connecting website forms directly into the CRM so new inquiries become leads automatically.",
-        images: ["/img/1stZoho.webp"],
-      },
-      {
-        title: "CRM Architecture: Lead Status Flow",
-        content:
-          "Designed the CRM around a Lead Status field rather than a Deals pipeline (New Lead → Booked Call → Call Completed → Won/Lost), since records stay as Leads throughout the sales process and only convert to Contacts/Accounts on a won deal. Built the workflow logic behind each stage transition, including automatic conversion on Won and a scheduled win-back sequence on Lost.",
-        images: ["/img/2ndZoho.webp"],
-      },
-      {
-        title: "Call Scheduling: Zoho Bookings",
-        content:
-          "Connected Zoho Bookings to the CRM's Meetings module, then built a workflow rule so every booked call automatically updates the Lead's status, notifies the team, and creates a pre-call task, removing manual follow-up from the scheduling process.",
-        images: ["/img/3rdZoho.webp"],
-      },
-      {
-        title: "Email Design: Zoho Campaigns",
-        content:
-          "Designed a full branded email system in Zoho Campaigns, including a weekly executive newsletter with custom HTML layout, refined through multiple rounds of client feedback. Also built a segment-and-workflow structure to keep the real subscriber list clean, since Zoho's native CRM sync can't be filtered at the source.",
-        images: ["/img/4thZoho.webp"],
-      },
-      {
-        title: "Automation: Zoho Flow & Workflow Rules",
-        content:
-          "Built workflow rules for stage-based task creation, internal notifications, and welcome and win-back emails, plus a lead magnet flow that syncs a Google Form-based assessment tool into the CRM as a qualified lead, with automated result delivery once the report is ready.",
-        images: ["/img/5thZoho.webp"],
-      },
-      {
-        title: "Website Integration: WordPress & Webhooks",
-        content:
-          "Connected multiple WordPress forms to the CRM so submissions create leads automatically with proper source attribution. Debugged real integration issues along the way: mismatched webhook URLs, malformed field mappings, and spam submissions, to get each form reliably feeding clean data into the CRM.",
-        images: ["/img/6thZoho.webp"],
-      },
-      {
-        title: "Contact Imports",
-        content:
-          "Every two weeks, approved contacts from the team's sheet go into the CRM and the newsletter, checked by email and by name against both systems so nobody is duplicated or re-added after unsubscribing.",
-      },
-    ],
-  },
-  {
     slug: "content-growth-systems",
     name: "Content, Growth & AI Systems",
     title: "Content, Growth & AI Systems",
     tier: "selected",
-    context: "Same AI advisory firm, beyond the CRM build",
+    context: "WordPress-based AI advisory firm",
     gallery: [
       { src: "/img/ainc-what-will-ai-drive.webp", alt: "Branded article header image" },
       { src: "/img/ainc-ikea-workforce.webp", alt: "Article header image for the IKEA chatbot piece" },
@@ -599,7 +537,7 @@ export const projects: Project[] = [
     flow: { label: "4-pass editing pipeline", steps: ["Draft", "Tighten", "Fact & logic check", "Client review"] },
     type: "Article Production, AI Skills, SEO / AEO / GEO, Newsletter Design, Visual Templates & Content Ops",
     description:
-      "A content and marketing operations workstream for the same AI advisory firm, beyond the original CRM build. Built a research-to-publish article system with a 4-pass editing pipeline and strict sourcing standards, optimized each piece for both traditional search and AI answer engines, and designed the branded newsletter and article image templates that ship with every issue. I also build custom Claude skills so the firm's team can produce content in-house to the same standard.",
+      "A content and marketing operations workstream for a WordPress-based AI advisory firm, beyond the original CRM build. Built a research-to-publish article system with a 4-pass editing pipeline and strict sourcing standards, optimized each piece for both traditional search and AI answer engines, and designed the branded newsletter and article image templates that ship with every issue. I also build custom Claude skills so the firm's team can produce content in-house to the same standard.",
     image: "/img/ainc-what-will-ai-drive.webp",
     tech: ["Zoho Campaigns", "HTML Email", "SEO", "AEO / GEO", "AI Image Generation", "Fact-Checking", "Editorial Operations", "Claude Skills", "AI Workflow Design", "Prompt Engineering", "Canva", "Video Editing", "Mailchimp"],
     link: "https://ainavigatorcollective.com/articles/four-companies-four-different-ways-ai-hit-their-bottom-line/",
@@ -665,6 +603,68 @@ export const projects: Project[] = [
         content:
           "Designed a reusable branded template system for AI-generated article header images, with a consistent layout, brand colors that alternate issue to issue, and logo placement rules. Wrote a structured image-generation prompt for each article, matched to its core idea or claim, plus a process for catching and fixing mismatches between image copy and article content after revisions.",
         images: ["/img/ainc-ikea-workforce.webp", "/img/ainc-ai-bets.webp"],
+      },
+    ],
+  },
+  {
+    slug: "zoho-crm-setup",
+    name: "Zoho CRM & Automation Setup",
+    title: "Zoho CRM & Automation Setup",
+    tier: "selected",
+    role: "Freelance Zoho CRM & automation specialist",
+    context: "Same AI advisory firm, where the work started",
+    period: "Apr 2026 to ongoing",
+    gallery: [
+      { src: "/img/1stZoho.webp", alt: "Zoho CRM analytics dashboard" },
+      { src: "/img/2ndZoho.webp", alt: "Zoho CRM lead pipeline by Lead Status" },
+    ],
+    flow: { label: "Lead Status flow", steps: ["New Lead", "Booked Call", "Call Completed", "Won / Lost"] },
+    type: "CRM Setup, Booking System, Email Campaigns, Automation & Integration",
+    description:
+      "A full Zoho CRM and automation build for the same AI advisory firm. Architected the CRM around a Lead Status flow, connected Zoho Bookings for call scheduling, and built branded email campaigns and workflow automations across the lead lifecycle. Also connected website forms to the CRM, debugging webhook integrations and field mappings so new leads flow in automatically.",
+    image: "/img/1stZoho.webp",
+    tech: ["Zoho CRM", "Zoho Bookings", "Zoho Campaigns", "Zoho Flow", "WordPress"],
+    caseStudy: [
+      {
+        title: "Overview",
+        content:
+          "A complete Zoho CRM and automation build covering the full lead lifecycle: architecting the CRM around a Lead Status flow, connecting Zoho Bookings for call scheduling, building branded email campaigns, automating follow-ups and internal processes, and connecting website forms directly into the CRM so new inquiries become leads automatically.",
+        images: ["/img/1stZoho.webp"],
+      },
+      {
+        title: "CRM Architecture: Lead Status Flow",
+        content:
+          "Designed the CRM around a Lead Status field rather than a Deals pipeline (New Lead → Booked Call → Call Completed → Won/Lost), since records stay as Leads throughout the sales process and only convert to Contacts/Accounts on a won deal. Built the workflow logic behind each stage transition, including automatic conversion on Won and a scheduled win-back sequence on Lost.",
+        images: ["/img/2ndZoho.webp"],
+      },
+      {
+        title: "Call Scheduling: Zoho Bookings",
+        content:
+          "Connected Zoho Bookings to the CRM's Meetings module, then built a workflow rule so every booked call automatically updates the Lead's status, notifies the team, and creates a pre-call task, removing manual follow-up from the scheduling process.",
+        images: ["/img/3rdZoho.webp"],
+      },
+      {
+        title: "Email Design: Zoho Campaigns",
+        content:
+          "Designed a full branded email system in Zoho Campaigns, including a weekly executive newsletter with custom HTML layout, refined through multiple rounds of client feedback. Also built a segment-and-workflow structure to keep the real subscriber list clean, since Zoho's native CRM sync can't be filtered at the source.",
+        images: ["/img/4thZoho.webp"],
+      },
+      {
+        title: "Automation: Zoho Flow & Workflow Rules",
+        content:
+          "Built workflow rules for stage-based task creation, internal notifications, and welcome and win-back emails, plus a lead magnet flow that syncs a Google Form-based assessment tool into the CRM as a qualified lead, with automated result delivery once the report is ready.",
+        images: ["/img/5thZoho.webp"],
+      },
+      {
+        title: "Website Integration: WordPress & Webhooks",
+        content:
+          "Connected multiple WordPress forms to the CRM so submissions create leads automatically with proper source attribution. Debugged real integration issues along the way: mismatched webhook URLs, malformed field mappings, and spam submissions, to get each form reliably feeding clean data into the CRM.",
+        images: ["/img/6thZoho.webp"],
+      },
+      {
+        title: "Contact Imports",
+        content:
+          "Every two weeks, approved contacts from the team's sheet go into the CRM and the newsletter, checked by email and by name against both systems so nobody is duplicated or re-added after unsubscribing.",
       },
     ],
   },
