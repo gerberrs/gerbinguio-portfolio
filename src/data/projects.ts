@@ -40,6 +40,8 @@ export type Project = {
   flow?: { label: string; steps: string[] };
   tech: string[];
   link?: string;
+  /** Home-card "Outcome" line. Falls back to the first slide's impact. */
+  outcome?: string;
   caseStudy?: CaseStudySlide[];
 };
 
@@ -55,10 +57,12 @@ export const projects: Project[] = [
     gallery: [{ src: "/img/neya-innercircle.webp", alt: "The NEYA Inner Circle membership sales page" }],
     type: "Membership Program, Coaching Offer, Live Event, Online Course & Booking System",
     description:
-      "An ongoing build for a UK aesthetics clinic and its owner's coaching brand, since August 2026. Eight builds with one goal: taking manual, repetitive work off the owner's plate. A membership program with custom billing dates, a coaching offer checkout, a live event sequence, an online course, a booking system migrated off Ovatu, AI coaching chatbots, WhatsApp automation, and a new clinic website set up for Google and AI search. Built on GoHighLevel, Stripe, and Cloudflare Workers.",
+      "An ongoing build for a UK aesthetics clinic and its owner's coaching brand, since August 2026. Nine builds with one goal: taking manual, repetitive work off the owner's plate. A membership program with custom billing dates, a coaching offer checkout, a live event sequence, an online course, a booking system migrated off Ovatu, AI coaching chatbots, WhatsApp automation, a new clinic website set up for Google and AI search, and seasonal campaigns. Built on GoHighLevel, Stripe, and Cloudflare Workers.",
     image: "/img/neya-cover.webp",
-    tech: ["GoHighLevel", "Stripe API", "Cloudflare Workers", "JavaScript", "HTML Email", "Services v2", "Workflows", "NFC", "Claude API", "WhatsApp Business", "Google Apps Script", "Schema / SEO", "GEO"],
+    tech: ["GoHighLevel", "Stripe API", "Cloudflare Workers", "JavaScript", "HTML Email", "Services v2", "Workflows", "NFC", "Claude API", "WhatsApp Business", "Google Apps Script", "Schema / SEO", "GEO", "Vite", "Tailwind", "GSAP", "JSON-LD", "Google Business Profile", "Search Console", "Local SEO"],
     link: "https://theneyaclinic.co.uk",
+    outcome:
+      "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying. Since the new site and review automations went live, Google reviews went from 15 to 22 and search clicks more than doubled.",
     caseStudy: [
       {
         title: "The NEYA Inner Circle",
@@ -72,6 +76,7 @@ export const projects: Project[] = [
           "Each member's NFC card portal link generates itself from a Stripe/GHL lookup, with no per-member setup",
           "The owner gets an instant alert on every join, payment issue, and cancellation",
           "New members' portal links are logged automatically into the team's membership tracker (GHL webhook to Google Apps Script), so staff never copy links by hand",
+          "A duplicate-subscription race condition (a failed first attempt firing the cancellation flow before the successful retry lands) is handled with a short wait and re-check, so members are never wrongly marked as cancelled",
         ],
         impact:
           "The owner never onboards a member, chases a declined card, or adjusts a subscription by hand. Members are billed on the day that suits their payday, which makes it easier to say yes and keep paying.",
@@ -89,6 +94,7 @@ export const projects: Project[] = [
           "Limited-quantity setting caps the founding cohort automatically",
           "Recovered the funnel's domain after a sub-account split took it offline",
           "Buyers get instant access to a Claude-powered Sprint Coach bot, linked straight from their emails (see AI Coaching Bots)",
+          "The Messy Middle challenge sold 13 places through this checkout",
         ],
         impact:
           "A broken sales funnel became a working checkout with no manual invoicing or payment plans. Buyers get instant answers from the Sprint Coach bot instead of waiting for the owner to reply to every question.",
@@ -122,6 +128,7 @@ export const projects: Project[] = [
           "The Launch Plan is offered at checkout, on the thank-you page, in the welcome email, and inside the course, but only to people who haven't bought it",
           "A standalone checkout catches buyers who skipped the bump",
           "A CTA slot is reserved in the bonus module for a future done-for-you upsell",
+          "A pre-launch waitlist (opt-in page, thank-you page, its own pipeline, confirmation email and an instant alert to the owner)",
         ],
         impact:
           "A product that sells and delivers itself: no manual sending of modules or materials, and every buyer sees the upsell at four natural points without any follow-up from the owner.",
@@ -135,9 +142,12 @@ export const projects: Project[] = [
           "Migrated the clinic's booking system off Ovatu, a closed platform with no API, webhooks, or bulk export. All 110 services across 13 categories were audited by hand and rebuilt natively in GHL across two practitioners, with a new booking page that has category browsing and multi-service booking. Booking went live in GHL on 12 Oct 2026 and Ovatu was shut down.",
         images: ["/img/neya-booking.webp"],
         highlights: [
+          "Google reviews went from 15 to 22 in under a month once review requests started going out automatically",
           "A £50 deposit or full payment is taken automatically at booking on about 87 services, with Klarna and Clearpay",
           "Every booking triggers one of 13 workflows that email the exact consent form for that treatment (108 of 110 services)",
-          "Automatic Botox rebooking reminders by email and WhatsApp",
+          "A Google review request goes out by email the day after an appointment, once per client",
+          "Every booking fills a \"Next Appointment\" field that clears itself on cancel or after the visit, so staff see who's booked at a glance",
+          "Anti-wrinkle clients get an automatic rebooking reminder by email and WhatsApp at 10 weeks, unless they've already rebooked",
           "Each consent workflow has a guard so the same form never sends twice, plus a one-tag resend for staff",
           "Staff use a status flip (Unconfirmed to Confirmed) as a checkpoint for package and session redemptions",
         ],
@@ -158,6 +168,7 @@ export const projects: Project[] = [
           "A membership offer goes to recent clients two weeks after their visit",
           "Cancelled bookings get a follow-up, and STOP replies are handled automatically",
           "Meta-approved templates for utility and marketing messages, with opt-out lines on every marketing message",
+          "A one-off WhatsApp catch-up campaign reached clients who were already due for a top-up when the automations went live",
         ],
         impact:
           "Aftercare, reviews and rebooking happen on their own in the owner's voice, on the channel her clients already use.",
@@ -176,25 +187,42 @@ export const projects: Project[] = [
           "Fixed a regional API block by pinning where the Worker runs",
         ],
         impact:
-          "Leads and buyers get coaching answers any time of day without waiting on the owner, and the bots now live on the brand's own site instead of a third-party platform that was shutting them down.",
+          "Leads and buyers get coaching answers any time of day without waiting on the owner, and the bots run on the brand's own site instead of a third-party platform that was shutting them down.",
       },
       {
         title: "Clinic Website, SEO & GEO",
         content:
-          "A new homepage for theneyaclinic.co.uk, built in GHL to match the Inner Circle membership site, then set up so Google and AI search tools can understand the clinic. A full multi-page site with a page per treatment is planned next.",
+          "A multi-page clinic website on theneyaclinic.co.uk, built inside GHL and designed to look premium, not templated: a homepage, nine treatment pages (non-surgical facelift, Radiesse, laser hair removal, lines and wrinkles, microneedling, dermal fillers, skin boosters, laser facials, laser tattoo removal), a reviews page and a Christmas packages page. I built the pages with my own Vite, Tailwind and GSAP starter, compiled into one code block per page so they run inside GHL's page builder.",
         // TODO(screenshot): new clinic homepage → images: ["/img/neya-website.webp"]
         highlights: [
+          "Search impressions up 2.3x and clicks up 2.4x in 28 days, with the clinic now appearing for non-brand searches like \"lip fillers near me\"",
           "Business schema (JSON-LD) with services, opening hours, address, booking link and areas served",
           "XML sitemap and llms.txt (a summary of the clinic for AI search tools), verified live",
-          "Google Search Console verified and sitemap submitted",
-          "Location in every title and profile, so the clinic isn't confused with a same-name clinic abroad",
-          "A 12-page plan mapping each treatment page to the local searches it should win",
+          "Every treatment page has its own FAQ section with FAQPage schema",
+          "A reviews page with 14 real Google reviews, word for word, with its own schema",
+          "Google Search Console verified, sitemap submitted, every new page sent for indexing at launch",
+          "Google Business Profile managed, with the same name, address and phone on Bing Places and Yell (which also feeds Apple, Alexa and Microsoft)",
+          "Copy written to UK advertising rules for aesthetics: no toxin names anywhere public, no promised results",
         ],
         impact:
-          "The clinic has a professional front door on its own domain and the technical groundwork for showing up in Google and AI answers.",
+          "The clinic went from a single holding page to a full website with a page for every main treatment, and search clicks more than doubled within a month.",
         links: [
           { label: "theneyaclinic.co.uk", url: "https://theneyaclinic.co.uk" },
         ],
+      },
+      {
+        title: "Christmas & Seasonal Campaigns",
+        content:
+          "The clinic's December marketing, built to run on its own through the owner's Christmas break: a Christmas packages page, a 12-door advent calendar, weekly emails and gift vouchers.",
+        highlights: [
+          "A 12-door advent calendar: one email a day, 13 to 24 December, each with its own offer and a discount code that only works for 24 hours, all scheduled in advance",
+          "Christmas offers and a site banner that switch on and off by date (live 20 November, gone after 31 December), so nobody has to remember to take them down",
+          "A reusable branded HTML email design for the clinic's weekly emails, sent to the full client list on a fixed December schedule",
+          "Gift vouchers sold online (three amounts, expiry built in)",
+          "A Christmas packages page with three seasonal bundles linked straight to booking",
+        ],
+        impact:
+          "A full month of promotions runs without the owner touching anything, and every offer turns itself off on time.",
       },
     ],
   },
@@ -211,7 +239,7 @@ export const projects: Project[] = [
     ],
     type: "AI Voice Agent, Webhooks, Memberships, Checkouts & Custom Front-End",
     description:
-      "Contract GoHighLevel builder for a GHL agency, taking over build work across 4 active clients and 5 sub-accounts: a roofing revenue recovery agency, a tax deed investing education company, a print shop and psychology membership site with the same owner, and a roof care product brand. The work spans AI, automation, integrations, memberships, payments, and custom front-end, often built on top of systems other people started. I also train and review the work of a junior builder on the team.",
+      "Contract GoHighLevel builder for a GHL agency, taking over build work across 4 active clients and 5 sub-accounts: a roofing revenue recovery agency, a tax deed investing education company, a print shop and psychology membership site with the same owner, and a roof care product brand. The work spans AI, automation, integrations, memberships, payments, and custom front-end, often built on top of systems other people started. I trained a junior builder who now runs the day-to-day builds for most of the agency's clients; I review the finished work and handle the client hand-offs.",
     image: "/img/lfo-cover.webp",
     tech: ["GoHighLevel", "Voice AI", "AI Extract Data", "Inbound Webhooks", "Workflows", "Memberships", "Square", "HTML", "CSS", "JavaScript", "SEO", "Meta Pixel", "Cloudflare Workers", "Stripe API", "HeyGen", "Sendspark", "Social Planner", "AI Agents", "GHL Blogs", "Private Integrations"],
     caseStudy: [
@@ -269,7 +297,7 @@ export const projects: Project[] = [
       {
         title: "The Tax Deed Collective: Ads Funnel, Membership Onboarding & Trials",
         content:
-          "An online education company that teaches tax deed investing. New members were getting a pile of conflicting login and onboarding emails from inherited workflows. I traced every send, cleaned it up without breaking course access, and built out the tier system around it.",
+          "An online education company that teaches tax deed investing. New members were getting a pile of conflicting login and onboarding emails from inherited workflows. I traced every send, cleaned it up without breaking course access, and built out the tier system around it. The client later moved to the agency's paid-ads service, where I kept building his funnel and follow-ups.",
         images: ["/img/lfo-tdc.webp"],
         highlights: [
           "Traced 7 extra sends across 3 inherited workflows and paused them, keeping the one \"duplicate\" that was actually the password-setup link",
@@ -336,16 +364,43 @@ export const projects: Project[] = [
     name: "Legendary Acquisition",
     title: "Contract GHL Builder · Legendary Acquisition",
     tier: "selected",
-    role: "GoHighLevel builder (funnels, tracking & automation)",
-    context: "Paid acquisition agency · 4 client launches",
+    role: "GoHighLevel builder, funnel strategy & media buying",
+    context: "Paid acquisition agency · 6 client launches",
     period: "Sept 2026 to ongoing",
     type: "VSL Funnels, Meta Pixel Tracking, Booking Automations & A2P for Paid-Traffic Launches",
     description:
-      "The ads side of the same agency group. Its clients run Meta ads to a VSL funnel that books sales calls. I build everything after the ad: the funnel, the tracking, the booking and every follow-up. I've launched clients in four niches: an Amazon PPC agency, a client success consultant, a restoration marketing agency and a contractor marketing agency.",
+      "The ads side of the same agency group. Its clients run Meta ads to a VSL funnel that books sales calls. I build everything after the ad: the funnel, the tracking, the booking and every follow-up. Since December I also own the strategy side: picking the funnel type, shaping the offer, and reviewing landing pages, ad scripts and VSL scripts before anything goes live. I'm also training as a media buyer to run clients' Meta ad accounts. I've launched clients across agencies, consultants, coaches and online education.",
     gallery: [{ src: "/img/la-cover.webp", alt: "Legendary Acquisition demo landing page" }],
     image: "/img/la-cover.webp",
-    tech: ["GoHighLevel", "Snapshots", "Meta Pixel", "Conversion Tracking", "Calendly", "Wistia", "A2P 10DLC", "Workflows", "Inbound Webhooks", "HTML/CSS/JS"],
+    tech: ["GoHighLevel", "Snapshots", "Meta Pixel", "Conversion Tracking", "Calendly", "Wistia", "A2P 10DLC", "Workflows", "Inbound Webhooks", "HTML/CSS/JS", "Funnel Strategy", "Offer Building", "Ad & VSL Script Review", "Meta Ads", "Media Buying", "Quiz Funnels", "GHL Calendars"],
     caseStudy: [
+      {
+        title: "Funnel Strategy, Offers & Scripts",
+        content:
+          "Before anything is built, I decide how each client should sell: which funnel type fits their offer and ad spend, what the offer says, and whether the page and scripts will convert. Every page, ad script and VSL script goes through the same review checklist before launch.",
+        highlights: [
+          "Pick the funnel type per client: VSL call funnel, lead form then booking, instant form to booking, quiz then booking, or straight to booking, based on the offer and daily spend",
+          "Build offers in proven shapes (\"X outcome in Y time without Z\") with guarantees only on what we control",
+          "Review ad scripts for a clear audience callout, a short pain point, the offer and one CTA, with no AI clichés or numbers the viewer might not match",
+          "Review VSL scripts: under 3 minutes, opening with results, plain language",
+          "Check every landing page: one CTA, booking button visible on a phone without scrolling, headline matching the ad, the audience's own words",
+        ],
+        impact:
+          "Clients launch with a funnel and offer chosen for their situation instead of a one-size template, and nothing goes live without passing the same checklist.",
+      },
+      {
+        title: "Media Buying",
+        content:
+          "Training as a media buyer for the agency's Meta ad accounts, with the first client account handed to me after the training. I studied the full 33-module internal course and work from its playbook.",
+        highlights: [
+          "Read every account with the same kill / watch / good thresholds for CPM, click-through rate, booking rate and cost per booked call",
+          "Diagnose where a funnel breaks in order: the ad, the audience, the page, the show rate, or creative fatigue",
+          "Set target cost per call before launch from the client's price and margin",
+          "Campaign setup rules: one ad set while a new pixel learns, optimizing for booked calls, Audience Network off, no automatic creative tweaks",
+        ],
+        impact:
+          "Ad decisions are made the same day, on the numbers, and every paused ad gets a replacement so spend never sits idle.",
+      },
       {
         title: "Launch System & Agency Snapshot",
         content:
@@ -371,9 +426,24 @@ export const projects: Project[] = [
           "Booking through a GHL calendar popup or an inline Calendly, depending on the client",
           "FAQ video pages (Wistia), privacy and terms pages, and custom domains",
           "Landing page copy matched to each client's ads, updated through the agency's review process",
+          "Every client landing page follows one proven short-VSL layout, rebranded per client, so launches are fast and consistent",
+          "Quiz-first funnels: the lead answers a few questions, books on a GHL calendar, and their answers land on the contact record for the sales call",
+          "Page speed work on VSL pages: fonts preloaded and the video player loaded only after the page",
         ],
         impact:
           "Every client launches with a complete, on-brand funnel that captures the lead before the booking step.",
+      },
+      {
+        title: "Lead Capture & Sales Pages",
+        content:
+          "Making sure every lead from the ads reaches the CRM and the client the moment it comes in, plus custom sales pages built inside GHL.",
+        highlights: [
+          "Facebook lead form leads that were silently not syncing (the biggest ad was using a form that was never mapped) are mapped and flowing into the CRM again",
+          "Every new lead texts the client's phone and posts to the agency's leads channel the moment it comes in",
+          "Custom sales pages built as single code blocks inside GHL, like a $1,997 course bundle page for an education client",
+        ],
+        impact:
+          "Leads from every ad reach the CRM and the client right away instead of getting stuck between Meta and GHL.",
       },
       {
         title: "Meta Pixel & Conversion Tracking",
@@ -385,6 +455,7 @@ export const projects: Project[] = [
           "For one client, I rebuilt tracking so Schedule fires only when a booking is actually completed, read from the booking widget's completion message, plus a custom VSL Start event that fires once, on the first real play with sound (muted autoplay doesn't count)",
           "Found and removed the sources of fake conversions: Schedule firing on every FAQ page load, Lead firing on page load, and server-side (CAPI) events from an old funnel outside the account, which I traced and coordinated the cleanup for",
           "Every change verified live by checking which pixel requests the page actually sends",
+          "The booking event fires only after a real booking, through a dedicated \"booked\" page, and the pixel loads early so landing page views count correctly",
         ],
         impact:
           "The client's 10 ad sets optimize on real booked calls, not page loads, so ad spend goes toward people who actually book.",
@@ -399,6 +470,10 @@ export const projects: Project[] = [
           "No-show and cancellation recovery that sends people back to rebook",
           "Calendly versions of the reminder and value email workflows, with cancel handling that stops reminders for cancelled calls",
           "Missed call text back and lead alerts to each client by email and text",
+          "Moved clients' sales calls off Cal.com and off youcanbook.me plus Zapier onto GHL calendars, so reminders, alerts and tracking run from one place",
+          "Show-rate fixes: a reply-YES confirmation text, a booking confirmation email, and a No-Show pipeline stage that marks the appointment automatically",
+          "A 21-day follow-up for leads who never book (texts and an email on days 9, 12, 16 and 21) that stops the moment they book, with recent leads backfilled into it",
+          "Texts only go to people who ticked the consent box, and every reminder includes a reschedule link",
         ],
         impact: "More booked calls actually show up, and nobody has to chase a lead by hand.",
       },
@@ -411,9 +486,18 @@ export const projects: Project[] = [
           "Consent checkboxes on every booking form naming the legal business, optional so booking still works without opting in",
           "Privacy and terms pages with the required SMS language",
           "SMS workflows switched on and tested only after approval",
+          "Once A2P is approved, each client gets a texting baseline: missed call text back, reply alerts to the client, and a text opt-in welcome series",
         ],
         impact:
           "Client text reminders are registered, compliant and delivering, instead of getting filtered by carriers.",
+      },
+      {
+        title: "Ads Performance Dashboard",
+        content:
+          "A live ads performance dashboard I built and coded for the agency, used to read each client's results before every client update.",
+        links: [
+          { label: "Ads dashboard", url: "https://legendary-ads.vercel.app" },
+        ],
       },
       {
         title: "Agency Operations Automation",
@@ -435,6 +519,7 @@ export const projects: Project[] = [
     tier: "selected",
     role: "Freelance Zoho CRM & automation specialist",
     context: "WordPress-based AI advisory firm",
+    period: "Apr 2026 to ongoing",
     gallery: [
       { src: "/img/1stZoho.webp", alt: "Zoho CRM analytics dashboard" },
       { src: "/img/2ndZoho.webp", alt: "Zoho CRM lead pipeline by Lead Status" },
@@ -482,12 +567,17 @@ export const projects: Project[] = [
           "Connected multiple WordPress forms to the CRM so submissions create leads automatically with proper source attribution. Debugged real integration issues along the way — mismatched webhook URLs, malformed field mappings, and spam submissions — to get each form reliably feeding clean data into the CRM.",
         images: ["/img/6thZoho.webp"],
       },
+      {
+        title: "Contact Imports",
+        content:
+          "Every two weeks, approved contacts from the team's sheet go into the CRM and the newsletter, checked by email and by name against both systems so nobody is duplicated or re-added after unsubscribing.",
+      },
     ],
   },
   {
     slug: "content-growth-systems",
-    name: "Content & Growth Systems",
-    title: "Content & Growth Systems",
+    name: "Content, Growth & AI Systems",
+    title: "Content, Growth & AI Systems",
     tier: "selected",
     context: "Same AI advisory firm, beyond the CRM build",
     gallery: [
@@ -495,17 +585,17 @@ export const projects: Project[] = [
       { src: "/img/ainc-ikea-workforce.webp", alt: "Article header image for the IKEA chatbot piece" },
     ],
     flow: { label: "4-pass editing pipeline", steps: ["Draft", "Tighten", "Fact & logic check", "Client review"] },
-    type: "Article Production, SEO / AEO / GEO, Newsletter Design, Visual Templates & Content Ops",
+    type: "Article Production, AI Skills, SEO / AEO / GEO, Newsletter Design, Visual Templates & Content Ops",
     description:
-      "A content and marketing operations workstream for the same AI advisory firm, beyond the original CRM build. Built a research-to-publish article system with a 4-pass editing pipeline and strict sourcing standards, optimized each piece for both traditional search and AI answer engines, and designed the branded newsletter and article image templates that ship with every issue.",
+      "A content and marketing operations workstream for the same AI advisory firm, beyond the original CRM build. Built a research-to-publish article system with a 4-pass editing pipeline and strict sourcing standards, optimized each piece for both traditional search and AI answer engines, and designed the branded newsletter and article image templates that ship with every issue. I also build custom Claude skills so the firm's team can produce content in-house to the same standard.",
     image: "/img/ainc-what-will-ai-drive.webp",
-    tech: ["Zoho Campaigns", "HTML Email", "SEO", "AEO / GEO", "Daybreaker", "AI Image Generation", "Fact-Checking", "Editorial Operations"],
+    tech: ["Zoho Campaigns", "HTML Email", "SEO", "AEO / GEO", "AI Image Generation", "Fact-Checking", "Editorial Operations", "Claude Skills", "AI Workflow Design", "Prompt Engineering", "Canva", "Video Editing", "Mailchimp"],
     link: "https://ainavigatorcollective.com/articles/four-companies-four-different-ways-ai-hit-their-bottom-line/",
     caseStudy: [
       {
-        title: "Article System — Research, Editing & Search Optimization",
+        title: "Article System: Research, Editing & Search Optimization",
         content:
-          "Built a repeatable process for turning raw, verified company data (\"use cases\") into published articles: every piece starts with a defined topic (title, argument, and hook), and every statistic is checked against primary sources like press releases, earnings calls, and official case studies, with overstated claims flagged and corrected. Drafts go through a 4-pass pipeline (Draft → Tighten → Conservative fact and logic check → Client content review) under a locked house style matched to a real published reference article. Each piece also gets an SEO checklist (keywords, URL slug, meta title and description) and FAQ sections built from real user search behavior with Daybreaker, so it surfaces in AI answer engines as well as traditional search. An editorial tracker and calendar run the schedule across multiple newsletter issues.",
+          "Built a repeatable process for turning raw, verified company data (\"use cases\") into published articles: every piece starts with a defined topic (title, argument, and hook), and every statistic is checked against primary sources like press releases, earnings calls, and official case studies, with overstated claims flagged and corrected. Drafts go through a 4-pass pipeline (Draft → Tighten → Conservative fact and logic check → Client content review) under a locked house style matched to a real published reference article. Each piece also gets an SEO checklist (keywords, URL slug, meta title and description). FAQ sections (3 to 5 questions per article) are researched with live web search and kept strictly on the article's topic, so each piece can surface in AI answer engines as well as traditional search. Every article runs through a written QA test and a Python check script before it goes to the client. An editorial tracker and calendar run the schedule across multiple newsletter issues.",
         images: ["/img/ainc-what-will-ai-drive.webp"],
         links: [
           { label: "Four Companies, Four Different Ways AI Hit Their Bottom Line", url: "https://ainavigatorcollective.com/articles/four-companies-four-different-ways-ai-hit-their-bottom-line/" },
@@ -515,10 +605,48 @@ export const projects: Project[] = [
         ],
       },
       {
-        title: "Newsletter Design — Zoho Campaigns",
+        title: "AI Skills Development",
         content:
-          "Designed and built branded HTML newsletter templates from scratch in Zoho Campaigns, with an executive-level design system for layout, typography, and color. Added a recurring \"AI Opportunity Snapshot\" module and refined the templates through multiple rounds of client feedback across several issues, on top of the segment-and-workflow list structure from the CRM build.",
+          "I build custom Claude skills, packaged AI workflows, so the firm's team can produce content in-house to the same standard I work to. I set up the firm's own Claude workspace and built four skills that run there.",
+        highlights: [
+          "Blog article skill: research, sourcing rules, article structure, brand voice and a built-in QA check script, so every draft comes out ready for review",
+          "Newsletter writer skill: turns each week's article into the newsletter in the firm's template and voice",
+          "Graphic designer skill: makes LinkedIn graphics (1080 x 1350) as editable Canva designs in the firm's brand style, so the team can change the copy themselves",
+          "Video editor skill: edits real footage into LinkedIn-ready videos",
+          "Each skill carries the firm's brand rules, so nobody has to re-explain them in every chat",
+        ],
+        impact:
+          "The firm can produce articles, newsletters, graphics and video in its own account, on its own schedule, instead of depending on one person for every piece.",
+      },
+      {
+        title: "Newsletter Design",
+        content:
+          "Designed and built the firm's weekly HTML newsletter (20 issues so far), first in Zoho Campaigns, then rebuilt for Mailchimp when the firm moved its newsletter there. The current layout is a designer's Canva layout rebuilt in hand-coded HTML, with per-issue images hosted on the firm's own site and UTM tracking on every link.",
         images: ["/img/4thZoho.webp"],
+        highlights: [
+          "Migrated the newsletter from Zoho Campaigns to Mailchimp: audience import, authenticated sending domain, rebuilt template, merge tags and unsubscribe handling",
+          "A recurring \"AI Opportunity Snapshot\" module that alternates between two layouts so it never reads the same two weeks in a row",
+          "UTM tags on every link so the firm can see which part of the email drives clicks",
+          "A deliverability check: SPF, DKIM and DMARC passing, a 9/10 mail-tester score, no blacklists",
+        ],
+      },
+      {
+        title: "Survey Campaign",
+        content:
+          "Ran the email side of the firm's member survey: an invite and three reminders to about 1,400 contacts across Zoho Campaigns and Mailchimp.",
+        highlights: [
+          "Reminders went only to people who hadn't opened the last email",
+          "Sends were split into batches (import, send, archive) to stay under the Mailchimp plan's 500-contact limit, with no overage charges",
+          "The first Mailchimp reminder reached a 43.5% open rate",
+        ],
+        impact: "The survey reached the full list without upgrading the email plan.",
+      },
+      {
+        title: "Marketing Reporting",
+        content:
+          "I own the email side of the firm's biweekly marketing report: one Email Campaign Performance slide per newsletter sent in the period, plus a Newsletter Growth slide (subscribers, new subscribers, growth rate). I also update the LinkedIn slides from the team's exports.",
+        impact:
+          "Leadership sees email results every two weeks in the same deck as the rest of marketing, without pulling numbers themselves.",
       },
       {
         title: "Featured Images — Branded AI Image Templates",

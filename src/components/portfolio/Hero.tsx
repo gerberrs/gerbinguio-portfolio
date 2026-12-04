@@ -16,7 +16,7 @@ function StatusPanel({ className }: { className?: string }) {
           {currentWork.map((work) => (
             <li key={work.title} className="leading-snug">
               <span className="font-medium">{work.title}</span>
-              <span className="block text-muted-foreground">{work.detail}</span>
+              <span className="block text-pretty text-muted-foreground">{work.detail}</span>
             </li>
           ))}
         </ul>
@@ -92,8 +92,8 @@ export function Hero() {
             data-hero-item
             className="mt-6 max-w-[52ch] text-lg leading-relaxed text-foreground/75"
           >
-            Lead capture, pipelines, email campaigns, AI reports — if a task keeps repeating itself,
-            I'd rather build something that does it automatically.
+            Lead capture, pipelines, email campaigns, AI reports, custom AI skills. If a task keeps
+            repeating itself, I'd rather build something that does it automatically.
           </p>
 
           <div data-hero-item className="mt-9 flex flex-wrap items-center gap-3">
