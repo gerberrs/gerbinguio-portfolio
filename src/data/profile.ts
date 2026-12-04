@@ -42,25 +42,38 @@ export type CapabilityGroup = {
 export const capabilities: CapabilityGroup[] = [
   {
     title: "CRM & Automation",
-    primary: ["GoHighLevel", "Zoho CRM", "Zapier"],
+    primary: ["GoHighLevel"],
     items: [
+      "Funnel Building",
+      "Pipeline Management",
+      "Email Sequences",
+      "Mailchimp",
+      "WhatsApp Business",
+      "Zapier",
+      "Zoho CRM",
       "Zoho Campaigns",
       "Zoho Flow",
       "ActiveCampaign",
       "n8n",
-      "Pipeline Management",
-      "Email Sequences",
-      "Funnel Building",
       "Website Building",
       "Calendly",
-      "WhatsApp Business",
-      "Mailchimp",
     ],
   },
   {
-    title: "Development",
-    primary: ["React.js", "TypeScript"],
-    items: ["HTML", "CSS", "JavaScript", "Tailwind", "WordPress", "APIs & Webhooks", "Cloudflare Workers", "Stripe API", "Google Apps Script", "Vite", "GSAP", "MapLibre", "Supabase", "Postgres", "Resend"],
+    title: "Ads & Tracking",
+    primary: ["Funnel Strategy", "Meta Pixel"],
+    items: [
+      "Meta Ads (media buying)",
+      "Offer Building",
+      "Ad & VSL Script Review",
+      "Meta Events Manager",
+      "Meta Business Suite",
+      "GA4",
+      "Google Search Console",
+      "GHL Social Planner",
+      "A2P 10DLC",
+      "Meta Conversions API",
+    ],
   },
   {
     title: "AI Development",
@@ -75,32 +88,19 @@ export const capabilities: CapabilityGroup[] = [
     ],
   },
   {
+    title: "SEO & Content",
+    primary: ["SEO Article Writing"],
+    items: ["AEO / GEO", "HTML Newsletters", "Local SEO", "Google Business Profile", "Bing Places", "Schema / JSON-LD"],
+  },
+  {
+    title: "Development",
+    primary: ["React.js", "TypeScript"],
+    items: ["HTML", "CSS", "JavaScript", "Tailwind", "WordPress", "APIs & Webhooks", "Cloudflare Workers", "Stripe API", "Google Apps Script", "Vite", "GSAP", "MapLibre", "Supabase", "Postgres", "Resend"],
+  },
+  {
     title: "AI Tools",
     primary: ["Claude AI"],
     items: ["ChatGPT", "Gemini AI", "Claude Code", "Lovable", "HeyGen", "Sendspark", "BabyLoveGrowth"],
-  },
-  {
-    title: "Ads & Tracking",
-    primary: [],
-    items: [
-      "Meta Pixel",
-      "Meta Events Manager",
-      "Meta Business Suite",
-      "GA4",
-      "Google Search Console",
-      "GHL Social Planner",
-      "A2P 10DLC",
-      "Meta Conversions API",
-      "Meta Ads (media buying)",
-      "Funnel Strategy",
-      "Offer Building",
-      "Ad & VSL Script Review",
-    ],
-  },
-  {
-    title: "Local SEO",
-    primary: [],
-    items: ["Google Business Profile", "Bing Places", "Local SEO", "Schema / JSON-LD"],
   },
   {
     title: "Forms & Data",
@@ -128,7 +128,7 @@ export const capabilities: CapabilityGroup[] = [
 ];
 
 export const about = [
-  "I'm a CRM and Automation Specialist. Most of my day happens inside GoHighLevel, Zoho, and Zapier, building systems that handle the repetitive work so people don't have to. AI tools like Claude, ChatGPT, and Gemini are part of my daily workflow too. Not just for asking questions: they're baked into how I design and build.",
+  "I'm a CRM and Automation Specialist. Most of my day happens inside GoHighLevel, building the funnels, automations and follow-ups behind clients' ads, so the repetitive work runs on its own. AI is a big part of it too: I build custom Claude skills and AI agents, and tools like Claude, ChatGPT, and Gemini are baked into how I design and build.",
   "I graduated in 2025 with a BS in Information Technology. Before tech, I spent almost three years on the service crew at McDonald's while studying full-time. That job taught me more about discipline and staying calm under pressure than any classroom ever did.",
   "I started out as a front-end developer intern, then worked as a junior software engineer, and somewhere along the way I realized automation was the part I actually loved. On the side I build my own products too, like Plano, a hangout planner with an AI agent that plans with you.",
 ];
