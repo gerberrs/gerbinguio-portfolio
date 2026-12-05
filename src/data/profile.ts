@@ -26,7 +26,7 @@ export const currentWork = [
 export type ProfileLink = { label: string; href: string };
 
 export const profileLinks: ProfileLink[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/gerb-victorino-41a183366/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/gerbinguio-victorino-41a183366/" },
   { label: "GitHub", href: "https://github.com/gerberrs" },
   { label: "OnlineJobs", href: "https://www.onlinejobs.ph/jobseekers/info/4175877" },
   { label: "Facebook", href: "https://facebook.com/gerbinguio.victorino.3" },
